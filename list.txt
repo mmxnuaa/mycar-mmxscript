@@ -1,0 +1,8 @@
+drwxr-xr-x root     root              2025-09-20 18:35 by-num
+lrwxrwxrwx root     root              2025-09-20 18:35 sda -> /dev/block/sda
+lrwxrwxrwx root     root              2025-09-20 18:35 sda1 -> /dev/block/sda1
+lrwxrwxrwx root     root              2025-09-20 18:35 sda2 -> /dev/block/sda2
+lrwxrwxrwx root     root              2025-09-20 18:35 sdb -> /dev/block/sdb
+lrwxrwxrwx root     root              2025-09-20 18:35 sdb1 -> /dev/block/sdb1
+lrwxrwxrwx root     root              2025-09-20 18:35 sdc -> /dev/block/sdc
+lrwxrwxrwx root     root              2025-09-20 18:35 sdc1 -> /dev/block/sdc1
