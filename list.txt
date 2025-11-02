@@ -6,3 +6,13 @@ lrwxrwxrwx root     root              2025-09-20 18:35 sdb -> /dev/block/sdb
 lrwxrwxrwx root     root              2025-09-20 18:35 sdb1 -> /dev/block/sdb1
 lrwxrwxrwx root     root              2025-09-20 18:35 sdc -> /dev/block/sdc
 lrwxrwxrwx root     root              2025-09-20 18:35 sdc1 -> /dev/block/sdc1
+
+
+
+<14>[   15.960520]<1> (1)[164:ueventd]init: restorecon_recursive: /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/1-1.1/1-1.1.1/1-1.1.1:1.0/host0/target0:0:0/0:0:0:0/block/sda
+<14>[   15.960892]<1> (1)[164:ueventd]init: restorecon_recursive: /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/1-1.1/1-1.1.1/1-1.1.1:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda1
+<14>[   15.961247]<1> (1)[164:ueventd]init: restorecon_recursive: /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/1-1.1/1-1.1.1/1-1.1.1:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda2
+<14>[   16.134410]<1> (1)[164:ueventd]init: restorecon_recursive: /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/1-1.1/1-1.1.3/1-1.1.3:1.0/host1/target1:0:0/1:0:0:0/block/sdb
+<14>[   16.134997]<1> (1)[164:ueventd]init: restorecon_recursive: /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/1-1.1/1-1.1.3/1-1.1.3:1.0/host1/target1:0:0/1:0:0:0/block/sdb/sdb1
+<14>[   16.535326]<1> (1)[164:ueventd]init: restorecon_recursive: /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/1-1.1/1-1.1.4/1-1.1.4:1.0/host2/target2:0:0/2:0:0:0/block/sdc
+<14>[   16.535914]<1> (1)[164:ueventd]init: restorecon_recursive: /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/1-1.1/1-1.1.4/1-1.1.4:1.0/host2/target2:0:0/2:0:0:0/block/sdc/sdc1
