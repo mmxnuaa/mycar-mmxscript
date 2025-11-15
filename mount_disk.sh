@@ -3,22 +3,26 @@
 #!/usr/bin/busybox sh -x
 
 
+find_sandisk_rw_dev() {
+  busybox find /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/ -path "*1.4:1.0*" -type d -name "sd*1" -exec busybox basename {} \;
+}
+
 find_sandisk_dev() {
-  busybox find /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/1-1.1/1-1.1.4/1-1.1.4:1.0 -type d -name "sd*2" -exec busybox basename {} \;
+  busybox find /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/ -path "*1.4:1.0*" -type d -name "sd*2" -exec busybox basename {} \;
 }
 
 find_JinSun_dev() {
-  busybox find /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/1-1.1/1-1.1.2/1-1.1.2:1.0 -type d -name "sd*1" -exec busybox basename {} \;
+  busybox find /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/ -path "*1.2:1.0*" -type d -name "sd*1" -exec busybox basename {} \;
 }
 
 find_Netac_dev() {
-  busybox find /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/1-1.1/1-1.1.1/1-1.1.1.3/1-1.1.1.3:1.0 -type d -name "sd*1" -exec busybox basename {} \;
+  busybox find /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/ -path "*1.3:1.0*" -type d -name "sd*1" -exec busybox basename {} \;
 }
 
 mount_points="
-  sandisk:/data/local/tmp/sandisk \
-  JinSun:/data/local/tmp/JinSun \
-  Netac:/data/local/tmp/Netac \
+  sandisk:/data/local/mmxdisk/sandisk \
+  JinSun:/data/local/mmxdisk/JinSun \
+  Netac:/data/local/mmxdisk/Netac \
   "
 
 check_num=1
@@ -36,6 +40,7 @@ check_and_mount_label() {
   local label_file=${dst}/label
 
   echo "mount ${label} on ${dev_path} to ${dst}"
+  local line_cnt
   line_cnt=$(mount |grep "${dev_path}" |grep -c "${dst}")
   if [ "${line_cnt}" -gt 0 ]; then
     echo "${dev_path} --> ${dst} exist"
@@ -49,11 +54,30 @@ check_and_mount_label() {
 
   reset_interval=1
   if [ "${dev_name}" != "" ] && [ -e "${dev_path}" ]; then
-    echo "mount -o ro -t ext4 ${dev_path} ${dst}"
+    mkdir -p "${dst}"
+    mount -o ro -t ext4 "${dev_path}" "${dst}"
   else
     echo "dev not exist"
   fi
 }
+
+
+check_and_fix_usbotg() {
+  local line_cnt
+  line_cnt=$(mount |grep -c /mnt/media_rw/usbotg)
+  if [ "${line_cnt}" -gt 0 ]; then
+    echo usbotg mounted, pass
+  else
+    local dev
+    dev=$(find_sandisk_rw_dev)
+    if [ "${dev}" != "" ]; then
+      echo "try fixing usbotg"
+      echo 0 > /sys/class/misc/cis_mcu_mpu/usb1_otg_host_mode
+      sleep 5
+    fi
+  fi
+}
+
 
 check_and_mount() {
   echo "${check_num} : check and mount"
@@ -69,7 +93,9 @@ check_and_mount() {
 # shellcheck disable=SC2050
 while [ 0 -lt 1 ]; do
 	sleep ${delay_sec}
+	date
 	reset_interval=0
+	check_and_fix_usbotg
 	check_and_mount
 	if [ ${reset_interval} -gt 0 ]; then
 	  delay_sec=${init_delay_sec}

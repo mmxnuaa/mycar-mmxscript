@@ -85,3 +85,26 @@ while [ 0 -lt 1 ]; do
 done
 	
 
+/dev/block/vold/8:17 /mnt/media_rw/usbotg vfat rw,dirsync,nosuid,nodev,noexec,relatime,uid=1023,gid=1023,fmask=0007,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro 0 0
+/dev/fuse /storage/usbotg fuse rw,nosuid,nodev,noexec,relatime,user_id=1023,group_id=1023,default_permissions,allow_other 0 0
+root@g0009h:/sys/class/misc/cis_mcu_mpu #
+
+=== otg
+./1-1/1-1.1/1-1.1.3/1-1.1.3:1.0/host5/target5:0:0/5:0:0:0/block/sdc
+./1-1/1-1.1/1-1.1.3/1-1.1.3:1.0/host5/target5:0:0/5:0:0:0/block/sdc/sdc1
+./1-1/1-1.2/1-1.2:1.0/host3/target3:0:0/3:0:0:0/block/sda
+./1-1/1-1.2/1-1.2:1.0/host3/target3:0:0/3:0:0:0/block/sda/sda1
+./1-1/1-1.4/1-1.4:1.0/host4/target4:0:0/4:0:0:0/block/sdb
+./1-1/1-1.4/1-1.4:1.0/host4/target4:0:0/4:0:0:0/block/sdb/sdb1
+./1-1/1-1.4/1-1.4:1.0/host4/target4:0:0/4:0:0:0/block/sdb/sdb2
+
+=== host
+./1-1/1-1.1/1-1.1.1/1-1.1.1.3/1-1.1.1.3:1.0/host2/target2:0:0/2:0:0:0/block/sdc
+./1-1/1-1.1/1-1.1.1/1-1.1.1.3/1-1.1.1.3:1.0/host2/target2:0:0/2:0:0:0/block/sdc/sdc1
+./1-1/1-1.1/1-1.1.2/1-1.1.2:1.0/host0/target0:0:0/0:0:0:0/block/sda
+./1-1/1-1.1/1-1.1.2/1-1.1.2:1.0/host0/target0:0:0/0:0:0:0/block/sda/sda1
+./1-1/1-1.1/1-1.1.4/1-1.1.4:1.0/host1/target1:0:0/1:0:0:0/block/sdb
+./1-1/1-1.1/1-1.1.4/1-1.1.4:1.0/host1/target1:0:0/1:0:0:0/block/sdb/sdb1
+./1-1/1-1.1/1-1.1.4/1-1.1.4:1.0/host1/target1:0:0/1:0:0:0/block/sdb/sdb2
+
+
