@@ -63,26 +63,21 @@ check_and_mount_label() {
 }
 
 
-check_and_fix_usbotg() {
+check_and_mount_sdcard() {
   #echo check and fix usb
-  local label_val=$(cat "/storage/usbotg/label")
+  local label_val=$(cat "/sdcard/label")
   #echo label is ${label_val}
   if [ "sandisk_rw" != "${label_val}" ]; then
     local dev
     dev=$(find_sandisk_rw_dev)
-    echo dev is ${dev}
+    #echo dev is ${dev}
     if [ "${dev}" != "" ]; then
+      stop sdcard
       local dev_path=/dev/block/${dev}
-#      mount -t vfat -o rw,dirsync,nosuid,nodev,noexec,relatime,uid=1023,gid=1023,fmask=0007,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro "${dev_path}" "/mnt/media_rw/usbotg"
-      echo mount -t vfat -o rw "${dev_path}" "/storage/usbotg"
-#/dev/block/vold/8:17 /mnt/media_rw/usbotg vfat rw,dirsync,nosuid,nodev,noexec,relatime,uid=1023,gid=1023,fmask=0007,dmask=0007,allow_utime=0020,codepage=437,iocharset=iso8859-1,shortname=mixed,utf8,errors=remount-ro 0 0
-#/dev/fuse /storage/usbotg fuse rw,nosuid,nodev,noexec,relatime,user_id=1023,group_id=1023,default_permissions,allow_other 0 0
-#/dev/block/sdb1 /storage/usbotg vfat rw,relatime,fmask=0000,dmask=0000,allow_utime=0022,codepage=437,iocharset=iso8859-1,shortname=mixed,errors=remount-ro 0 0
-
-      sleep 5
+      mount -t ext4 -o rw "${dev_path}" "/data/media"
+      start sdcard
+      sleep 1
     fi
-#  else
-#    echo usbotg mounted, pass
   fi
 }
 
@@ -106,7 +101,7 @@ check_and_start_amap() {
     dudu=$(ps | grep -c com.dudu.autoui)
     if [ ${dudu} -eq 1 ]; then
       local label_val
-      label_val=$(cat "/storage/usbotg/label")
+      label_val=$(cat "/sdcard/label")
       if [ "sandisk_rw" == "${label_val}" ]; then
         am start com.autonavi.amapauto
         kick_amap_cnt=$((kick_amap_cnt+1))
@@ -128,10 +123,10 @@ check_and_mount() {
 # endless loop
 # shellcheck disable=SC2050
 while [ 0 -lt 1 ]; do
+	check_and_mount_sdcard
 	sleep ${delay_sec}
 #	date
 	reset_interval=0
-	#check_and_fix_usbotg
 	check_and_mount
 	if [ ${reset_interval} -gt 0 ]; then
 	  delay_sec=${init_delay_sec}
@@ -146,4 +141,4 @@ done
 
 
 
-}# am startservice com.martinmimigames.tinymusicplayer/com.martinmimigames.tinymusicplayer.Service -a android.intent.action.MAIN
+# am startservice com.martinmimigames.tinymusicplayer/com.martinmimigames.tinymusicplayer.Service -a android.intent.action.MAIN
