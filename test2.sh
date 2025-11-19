@@ -108,3 +108,16 @@ root@g0009h:/sys/class/misc/cis_mcu_mpu #
 ./1-1/1-1.1/1-1.1.4/1-1.1.4:1.0/host1/target1:0:0/1:0:0:0/block/sdb/sdb2
 
 
+Intent intent = new Intent();
+intent.setAction("com.autonavi.map.Navigation");
+intent.putExtra("sourceName", "我的位置");
+intent.putExtra("sourceStreet", "北京市");
+intent.putExtra("endName", "北京故宫");
+intent.putExtra("endStreet", "故宫路");
+intent.putExtra("dev", 1); // 1 表示驾车
+intent.putExtra("style", 0); // 0 表示普通导航
+startActivity(intent);
+
+
+ adb shell am start -n com.example.app/.MainActivity --es "key_name" "string_value"
+
