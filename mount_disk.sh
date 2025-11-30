@@ -20,10 +20,10 @@ find_Netac_dev() {
 }
 
 #sandisk:/data/local/mmxdisk/sandisk \
+#  Netac:/data/local/mmxdisk/Netac \
 
 mount_points="
   JinSun:/data/local/mmxdisk/JinSun \
-  Netac:/data/local/mmxdisk/Netac \
   "
 
 check_num=1
