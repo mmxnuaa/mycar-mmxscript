@@ -121,3 +121,8 @@ startActivity(intent);
 
  adb shell am start -n com.example.app/.MainActivity --es "key_name" "string_value"
 
+
+/system/bin/hostapd-e/data/misc/wifi/entropy.bin/data/misc/wifi/hostapd.conf
+
+/system/bin/dnsmasq--keep-in-foreground--no-resolv--no-poll--dhcp-authoritative--dhcp-option-force=43,ANDROID_METERED--pid-file--dhcp-range=192.168.42.2,192.168.42.254,1h--dhcp-range=192.168.43.2,192.168.43.254,1h--dhcp-range=192.168.44.2,192.168.44.254,1h--dhcp-range=192.168.45.2,192.168.45.254,1h--dhcp-range=192.168.46.2,192.168.46.254,1h--dhcp-range=192.168.47.2,192.168.47.254,1h--dhcp-range=192.168.48.2,192.168.48.254,1h--dhcp-range=192.168.49.2,192.168.49.254,1h
+

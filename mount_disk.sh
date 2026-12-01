@@ -2,6 +2,15 @@
 #!/usr/bin/busybox sh
 #!/usr/bin/busybox sh -x
 
+# NOTE: This script is called in vbus_downup.sh
+
+# LOGFILE=/data/local/ramdisk/mount_disk.log
+LOGFILE=/dev/null
+
+DEBUG(){
+  # echo "$(date '+%Y-%m-%d %H:%M:%S') :$@" >> "${LOGFILE}"
+  true;
+}
 
 find_sandisk_rw_dev() {
   busybox find /sys/devices/platform/mt_usb/musb-hdrc.0.auto/usb1/1-1/ -path "*1.4:1.0*" -type d -name "sd*1" -exec busybox basename {} \;
@@ -120,6 +129,47 @@ check_and_mount() {
   done
 }
 
+mkdir -p /data/local/ramdisk
+check_and_mount_ramdisk() {
+  if [ $(mount | grep -c "/data/local/ramdisk") -eq 0 ]; then
+    mount -t tmpfs tmpfs /data/local/ramdisk
+  fi
+}
+check_and_mount_ramdisk
+
+PID_EASY_TIER=/data/local/ramdisk/easytier.pid
+
+route_is_ready() {
+  ip -4 route show table local_network | grep -Eq '^10\.127\.127\.0/24 dev tun[^ ]* '
+}
+
+tun0_is_up() {
+  ip link show tun0 | grep -q "UP"
+}
+
+check_and_start_easytier() {
+
+  old_pid=$(cat "$PID_EASY_TIER" 2>/dev/null)
+  if ! [ -n "$old_pid" ] || ! kill -0 "$old_pid" 2>/dev/null; then
+    DEBUG "EasyTier not running, starting it..."
+    #nohup /data/local/easytier/easytier-core -c /data/local/easytier/apa.conf >/dev/null 2>&1 </dev/null & echo $! > "${PID_EASY_TIER}"
+    nohup /data/local/easytier/easytier-core -c /data/local/easytier/apa.conf >$LOGFILE 2>&1 </dev/null & echo $! > "${PID_EASY_TIER}"
+  else
+    DEBUG "EasyTier is already running (pid $old_pid)"
+  fi
+  
+  # DEBUG $(/data/local/easytier/easytier-cli peer)
+  # add route if not ready
+  if tun0_is_up; then
+    if ! route_is_ready; then
+      DEBUG "Route not ready, adding route..."
+      ip -4 route add table local_network 10.127.127.0/24 dev tun0 
+    fi
+  else
+    DEBUG "tun0 is not up"
+  fi
+}
+
 # endless loop
 # shellcheck disable=SC2050
 while [ 0 -lt 1 ]; do
@@ -134,6 +184,9 @@ while [ 0 -lt 1 ]; do
     delay_sec=$((delay_sec+1))
     check_and_start_app
     check_and_start_amap
+    check_and_start_easytier
+    # see https://github.com/mmxnuaa/dropbear-mycar-android-package
+    /data/local/dropbear/start_sshd.sh
 	fi
 done
 
